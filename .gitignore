@@ -1,0 +1,26 @@
+# Environments
+.venv/
+venv/
+
+# Model weights (distributed via Hugging Face, not git)
+weights/
+*.pt
+*.pth
+*.safetensors
+
+# Generated outputs
+*.npy
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
