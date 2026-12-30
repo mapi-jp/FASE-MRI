@@ -54,8 +54,16 @@ def resolve_weights(weights: Union[str, Path, None] = None) -> Path:
             f"or set the {ENV_WEIGHTS} environment variable."
         )
     from huggingface_hub import hf_hub_download
+    from huggingface_hub.errors import GatedRepoError
 
-    return Path(hf_hub_download(repo_id=repo_id, filename=HF_FILENAME))
+    try:
+        return Path(hf_hub_download(repo_id=repo_id, filename=HF_FILENAME))
+    except GatedRepoError as exc:
+        raise RuntimeError(
+            f"The weights at https://huggingface.co/{repo_id} require an access "
+            "request. Open that page while logged in to Hugging Face, accept the "
+            "terms, then run `hf auth login` on this machine and try again."
+        ) from exc
 
 
 def _load_state_dict(path: Path) -> dict:

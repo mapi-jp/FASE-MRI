@@ -28,7 +28,17 @@ A GPU is optional; inference also runs on CPU.
 
 The weights are hosted on the Hugging Face Hub at
 [`mapi-jp/FASE-MRI`](https://huggingface.co/mapi-jp/FASE-MRI) and are downloaded
-automatically the first time a command runs.
+automatically the first time a command runs. Access to the weights requires
+accepting the terms of use once:
+
+1. Log in to Hugging Face, open the
+   [model page](https://huggingface.co/mapi-jp/FASE-MRI) and accept the terms.
+   Access is granted immediately.
+2. Log in on the machine that runs FASE-MRI:
+
+   ```bash
+   hf auth login
+   ```
 
 To use a local copy instead, download `model.safetensors` and point FASE-MRI
 at it in one of two ways:
